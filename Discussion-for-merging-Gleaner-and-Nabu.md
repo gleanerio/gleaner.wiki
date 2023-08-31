@@ -43,9 +43,9 @@ We reorgianize and shorten the glcon command structure.
 * graph drop - drop a single named graph
 
 # utilities
-* s3 clear - clear a bucket... can we just proxy the minioadmin commands? it's a go app.
-* identifier - read jsonld, return identifier 
-* jsonld - read jsonld, output context fixed jsonld test json ld context changes
-* rdf - convert jsonld to rdf
+* tool s3clear - clear a bucket... can we just proxy the minioadmin commands? it's a go app.
+* tool identifier - read jsonld, return identifier 
+* tool jsonld - read jsonld, output context fixed jsonld test json ld context changes
+* tool rdf - convert jsonld to rdf
 
 ** OTHERS **
