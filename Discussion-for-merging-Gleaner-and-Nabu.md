@@ -2,6 +2,26 @@ We want to merge the codebases since there are overlapping functionality.
 * Gleaner: https://github.com/gleanerio/gleaner/tree/dev_ec
 * nabu: https://github.com/gleanerio/nabu/tree/dev_eco
 
+We would like to understand the overlapping functionality, address inconsistencies, create commonalities, and generate a codebase that shares the functionality.
+This can either be a branch in the existing repositories, or a new codebase. We will trust your recommendations.
+
+We suggest you start by finding the possible duplicate or overlapping functionality.
+Then determine a possible command structure and functionality. 
+then suggest any changes, and then implement the new code. 
+
+There are example JSON-LD files in a GitHub repository:
+* https://github.com/earthcube/GeoCODES-Metadata/tree/main/metadata/Dataset
+
+There are two example sitemaps generated from the JSON-LD examples
+* https://earthcube.github.io/GeoCODES-Metadata/metadata/Dataset/json/sitemap.xml
+* https://earthcube.github.io/GeoCODES-Metadata/metadata/Dataset/allgood/sitemap.xml
+* 
+The existing configuration files being used are on a triple store with fixed urls:
+* gleaner: https://oss.geocodes-aws.earthcube.org/decoder/scheduler/configs/production/gleanerconfig.yaml
+* nabu: https://oss.geocodes-aws.earthcube.org/decoder/scheduler/configs/production/nabuconfig.yaml
+
+an additional one exists to build communities.
+tenant: https://oss.geocodes-aws.earthcube.org/decoder/scheduler/configs/production/tenant.yaml
 
 Overlapping functionality:
 * conversation to quads
@@ -62,3 +82,4 @@ The utilities are tools that are used to investigate jsonld summon and conversio
 * tool rdf - convert jsonld to rdf
 
 ** OTHERS **
+
