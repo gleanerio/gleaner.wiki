@@ -1,13 +1,18 @@
-Gleaner and Nabu should have a common config file, they should probably be the same app.
-glcon already merges them, 
+We want to merge the codebases since there are overlapping functionality.
+* Gleaner: https://github.com/gleanerio/gleaner/tree/dev_ec
+* nabu: https://github.com/gleanerio/nabu/tree/dev_eco
 
-* option 1: just standardize configs.
-* option 2: merge codebases
+
+Overlapping functionality:
+* conversation to quads
 
 # config files
-we should use two config files, and then we can combine them into one 
-* services, things with urls and passwords that can be configured
-* sources, implementation network
+we should use two config files from the programs, and rework into two configuration files:
+
+* services, things with urls and passwords that can be configured. Places with secrets.
+* sources, implementation network information
+
+There is a command line pattern in place: glcon that is used to run gleaner, and should be extended in the merged. 
 
 with two files, gleaner and nabu, this is already in practice
 glcon already uses a directory to manage the this will remove the need to 'generate' a config, though generate includes pulling
@@ -16,10 +21,15 @@ from a csv file to create a sources list.
 
 
 # proposals
-## option 1:
-For a common codebase, gleaner will need to import the config from nabu so all config and common stuff moves to nabu/pkg
+## step 1:
+Form a common codebase, gleaner will need to import the config from nabu so all config and common stuff moves to nabu/pkg
 
-## Option 2: 
+## step 2:
+
+Replace the gleaner rdf conversion with the nabu conversion
+basically remove the duplicate jsonld to RDF code.
+
+## step 2: 
 
 We reorgianize and shorten the glcon command structure.
 
@@ -34,6 +44,7 @@ We reorgianize and shorten the glcon command structure.
 * mill (config_directory) -- run the mill process, using the common graph conversion code shared between gleaner and nabu
 
 # graph
+
 * load summon|prov (--source source) (config_directory) -- was prefix
 * bulkload summon|prov (--source source) (config_directory)
 * release summon|prov|orgs (--source source) (config_directory) - create a release file
@@ -43,6 +54,8 @@ We reorgianize and shorten the glcon command structure.
 * graph drop - drop a single named graph
 
 # utilities
+The utilities are tools that are used to investigate jsonld summon and conversion workflows. Basically, manual testing tools
+
 * tool s3clear - clear a bucket... can we just proxy the minioadmin commands? it's a go app.
 * tool identifier - read jsonld, return identifier 
 * tool jsonld - read jsonld, output context fixed jsonld test json ld context changes
